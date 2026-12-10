@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/pdf.js": {
+      "includeFiles": "data/*.b64"
+    }
+  },
+  "rewrites": [
+    { "source": "/bac-project.pdf", "destination": "/api/pdf?f=bac-project" },
+    { "source": "/bac-presentation.pdf", "destination": "/api/pdf?f=bac-presentation" }
+  ]
+}
