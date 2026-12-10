@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بصمة | تصميم تجربة المستخدم والتحسين التكراري للمواقع</title>
+<meta name="description" content="مشروع بحثي لمادة البرمجة والذكاء الاصطناعي: إلى أي مدى تساعد دورة PDCA على تحسين رضا المستخدمين عن واجهة ويب مبنية بـ HTML وCSS وJavaScript؟">
+<meta name="theme-color" content="#08080A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2308080A'/%3E%3Cpath d='M16 7c5 0 9 4 9 9s-4 9-9 9-9-4-9-9' fill='none' stroke='%23FFB020' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M16 12c2.2 0 4 1.8 4 4s-1.8 4-4 4' fill='none' stroke='%23FF7A2F' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ============ design tokens (same family as the portfolio) ============ */
+:root{
+  --bg:#08080A; --surface:#101013; --surface2:#15151A;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --accent:#FFB020; --accent2:#FF7A2F; --accent-soft:rgba(255,176,32,.13);
+  --text:#F5F5F7; --muted:#9BA1A8; --ok:#6FE3A6;
+  --disp:"Space Grotesk","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --body:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --r:20px; --r-sm:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--body);font-size:17px;line-height:1.85;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 520px at 84% -8%,rgba(255,176,32,.13),transparent 62%),
+    radial-gradient(760px 480px at 2% 6%,rgba(255,122,47,.10),transparent 62%),
+    radial-gradient(1000px 620px at 50% 108%,rgba(255,176,32,.07),transparent 62%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 18%,#000 8%,transparent 70%);
+  mask-image:radial-gradient(ellipse at 50% 18%,#000 8%,transparent 70%);
+}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+img,svg{max-width:100%}
+.container{width:min(92%,1120px);margin-inline:auto}
+.skip{position:absolute;top:-70px;inset-inline-start:14px;background:var(--accent);color:#08080A;padding:10px 16px;border-radius:10px;z-index:60;text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--disp)}
+.mono{font-family:var(--disp);direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
+
+/* ============ nav ============ */
+.site-nav{position:sticky;top:14px;z-index:40;width:min(94%,1120px);margin:14px auto 0}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 16px;
+  padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(12,12,14,.66);backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;text-decoration:none;font-family:var(--disp);font-size:1.05rem}
+.brand::before{
+  content:"ب";display:grid;place-items:center;width:32px;height:32px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#100C03;
+  font-family:var(--body);font-weight:800;font-size:1rem;box-shadow:0 0 22px rgba(255,176,32,.45);
+}
+.nav-links{display:flex;flex-wrap:wrap;gap:2px 4px}
+.nav-links a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.9rem;transition:.2s}
+.nav-links a:hover{color:var(--text);background:var(--accent-soft)}
+.nav-progress{height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;position:absolute;bottom:6px;inset-inline-start:18px;transition:width .1s linear}
+@media (max-width:860px){.nav-links{display:none}}
+
+/* ============ hero ============ */
+.hero{padding:72px 0 34px;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;color:var(--accent);
+  font-family:var(--disp);font-size:.72rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;margin:0 0 18px;padding:6px 14px;
+  border:1px solid rgba(255,176,32,.32);border-radius:999px;background:rgba(255,176,32,.07);
+}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(111,227,166,.16)}
+h1{font-family:var(--disp);font-size:clamp(2.6rem,9vw,5.4rem);line-height:1.06;letter-spacing:-.03em;font-weight:700;margin:0 0 6px}
+h1 .grad{background:linear-gradient(100deg,#fff 8%,var(--accent) 52%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-family:var(--disp);font-size:clamp(1.05rem,2.6vw,1.5rem);font-weight:500;color:var(--text);margin:14px 0 0;letter-spacing:-.01em}
+.hero-lead{color:var(--muted);max-width:660px;margin:16px 0 0;font-size:1.05rem}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start;margin-top:34px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero-top{grid-template-columns:1.25fr .75fr;align-items:center;margin-top:0;gap:20px}
+@media (max-width:900px){.hero-top{grid-template-columns:1fr}.hero-art{margin-top:8px}.hero-art .fp{width:min(62%,230px)}.art-badge{position:static;transform:none;margin-top:8px}}
+.hero-copy{min-width:0}
+.hero-art{position:relative;display:grid;place-items:center}
+.hero-art .fp{width:min(100%,340px);height:auto;filter:drop-shadow(0 20px 50px rgba(255,176,32,.18))}
+.hero-art .fp ellipse{transform-box:fill-box;transform-origin:center;animation:spin 26s linear infinite}
+.hero-art .fp ellipse:nth-of-type(2n){animation-direction:reverse;animation-duration:34s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art .fp ellipse{animation:none}}
+.art-badge{position:absolute;bottom:2px;inset-inline-start:50%;transform:translateX(50%);white-space:nowrap;font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:rgba(10,10,12,.75);backdrop-filter:blur(8px)}
+.art-badge b{color:var(--accent);font-family:var(--disp);margin-inline-end:4px}
+.question-card{
+  padding:24px;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.question-card h2{font-family:var(--disp);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+.question-card p{margin:0;font-size:1.06rem;line-height:2;color:#EDEAF0}
+.question-card .src{margin-top:14px;font-size:.85rem;color:var(--muted)}
+.button-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;
+  border-radius:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:700;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.button-primary{background:linear-gradient(135deg,var(--accent),#FFCE6B);color:#100C03;box-shadow:0 12px 30px rgba(255,176,32,.24)}
+.button-primary:hover{transform:translateY(-2px);color:#100C03;box-shadow:0 16px 38px rgba(255,176,32,.38)}
+.button-secondary{background:rgba(255,255,255,.04);color:var(--text);border-color:var(--line)}
+.button-secondary:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+@media (max-width:560px){.stats{grid-template-columns:1fr}}
+.stat{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-sm);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+.stat b{display:block;font-family:var(--disp);font-size:1.7rem;line-height:1.2;color:var(--accent)}
+.stat span{font-size:.86rem;color:var(--muted)}
+.hero .stats{grid-template-columns:1fr;gap:10px;margin-top:0}
+.hero .stat{display:flex;align-items:center;gap:16px;padding:14px 18px}
+.hero .stat b{font-size:1.55rem;min-width:56px;text-align:center}
+.hero .stat span{font-size:.92rem;line-height:1.6}
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.03)}
+.chip b{color:var(--text);font-weight:600}
+
+/* ============ sections ============ */
+.section{padding:64px 0 10px}
+.section-head{max-width:720px;margin-bottom:26px}
+.section-head .eyebrow{margin-bottom:12px}
+h2.title{font-family:var(--disp);font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.25;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.section-head p{color:var(--muted);margin:0}
+.panel{
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.8}
+  .section{padding:44px 0 6px}
+  .card,.question-card,.panel{padding:18px}
+  .hero{padding:44px 0 22px}
+  .q-item summary{padding:14px 16px;font-size:.95rem}
+  .q-body{padding:0 16px 16px}
+  .team{grid-template-columns:1fr 1fr}
+  .stats{gap:8px}
+  .mock,.app-body{padding:16px}
+}
+
+/* ============ cards & components ============ */
+.card{padding:22px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012));transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,176,32,.35);box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.card h3{font-family:var(--disp);font-size:1.05rem;margin:0 0 8px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.95}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:var(--accent-soft);border:1px solid rgba(255,176,32,.24);color:var(--accent)}
+.icon svg{width:22px;height:22px}
+.num{font-family:var(--disp);font-size:.8rem;color:var(--accent);border:1px solid rgba(255,176,32,.3);border-radius:8px;padding:1px 8px;display:inline-block;margin-bottom:12px}
+.tag{display:inline-block;font-size:.75rem;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(255,176,32,.22);border-radius:999px;padding:2px 10px;margin-top:12px}
+
+/* questions accordion */
+.q-list{display:grid;gap:12px}
+.q-item{border:1px solid var(--line);border-radius:var(--r-sm);background:rgba(255,255,255,.022);overflow:hidden;transition:border-color .2s,background .2s}
+.q-item[open]{border-color:rgba(255,176,32,.32);background:rgba(255,176,32,.045)}
+.q-item summary{
+  list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:flex-start;gap:14px;
+  font-weight:600;font-family:var(--body);line-height:1.7;
+}
+.q-item summary::-webkit-details-marker{display:none}
+.q-item summary:hover{background:rgba(255,255,255,.03)}
+.q-badge{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--disp);font-size:.9rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#100C03;font-weight:700}
+.q-body{padding:0 20px 20px;color:var(--muted);font-size:.96rem;line-height:2}
+.q-body strong{color:var(--text);font-weight:600}
+.q-body ul{margin:8px 0 0;padding-inline-start:20px}
+.q-body li{margin-bottom:6px}
+.q-owner{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.82rem;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(255,176,32,.22);border-radius:999px;padding:3px 12px}
+.q-open{flex:0 0 auto;margin-inline-start:auto;color:var(--muted);transition:transform .25s;font-size:1.1rem;line-height:1}
+.q-item[open] .q-open{transform:rotate(45deg);color:var(--accent)}
+
+/* layers demo */
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.layers{grid-template-columns:1fr}}
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.35);margin-bottom:16px;flex-wrap:wrap}
+.seg button{
+  border:0;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;font-weight:600;
+  padding:7px 15px;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),#FFCE6B);color:#100C03}
+.stage-wrap{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:#0B0B0E}
+.stage-bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.stage-bar i{width:9px;height:9px;border-radius:50%;background:#3a3a42;display:block}
+.stage-bar i:first-child{background:#FF5F57}.stage-bar i:nth-child(2){background:#FEBC2E}.stage-bar i:nth-child(3){background:#28C840}
+.stage-bar span{margin-inline-start:auto;font-size:.74rem;color:var(--muted);font-family:var(--disp);direction:ltr}
+.stage{padding:22px;min-height:238px}
+.stage .demo-title{font-size:1.15rem;font-weight:700;margin:0 0 6px}
+.stage .demo-text{margin:0 0 14px;color:#B9B3BF;font-size:.92rem}
+.stage .demo-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),#FFCE6B);color:#100C03;box-shadow:0 10px 24px rgba(255,176,32,.22);transition:transform .15s}
+.stage .demo-btn:hover{transform:translateY(-1px)}
+.stage .demo-out{margin-top:14px;font-size:.88rem;color:var(--ok);min-height:22px;font-weight:600}
+/* raw HTML mode: no CSS, no JS look */
+.stage-wrap[data-mode="html"] .stage{background:#fff;color:#000;font-family:Times,"Noto Naskh Arabic",serif}
+.stage-wrap[data-mode="html"] .stage *{display:block!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#000!important;padding:0!important;margin:0 0 10px!important;font-family:inherit!important;font-size:1rem!important;font-weight:400!important;text-align:start!important;min-height:0!important;transform:none!important}
+.stage-wrap[data-mode="css"] .stage .demo-btn{box-shadow:none}
+.stage-wrap[data-mode="css"] .stage .demo-btn::after{content:" · الزر مش شغال"}
+.stage-wrap[data-mode="css"] .stage .demo-out{visibility:hidden}
+.note{border:1px dashed rgba(255,176,32,.34);background:rgba(255,176,32,.06);border-radius:12px;padding:12px 16px;font-size:.88rem;color:#E8DFCB;margin-top:16px;line-height:1.9}
+.note b{color:var(--accent)}
+
+/* crap before/after */
+.mock{border:1px solid var(--line);border-radius:var(--r-sm);padding:20px;background:#0B0B0E;min-height:250px}
+.mock h4{margin:0 0 4px;font-family:var(--disp);font-size:1rem}
+.mock p{margin:0;color:var(--muted);font-size:.86rem}
+.mock .field{margin-top:14px}
+.mock label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.mock input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:.9rem}
+.mock .send{margin-top:16px;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),#FFCE6B);color:#100C03}
+/* "before" state: everything the same weight, no alignment, tight spacing */
+.mock[data-state="before"] h4{font-size:1rem;font-weight:400;color:#8b8b93}
+.mock[data-state="before"] p{font-size:.92rem;color:#8b8b93}
+.mock[data-state="before"] .field{margin-top:2px}
+.mock[data-state="before"] label{font-size:.92rem;color:#8b8b93;margin-bottom:0}
+.mock[data-state="before"] input{padding:0;border-color:transparent;background:transparent;color:#8b8b93;font-size:.95rem}
+.mock[data-state="before"] .send{margin-top:3px;background:#2a2a31;color:#9b9ba3;border-radius:4px;padding:9px 12px;font-weight:400}
+.mock[data-state="before"] .field:nth-of-type(1){margin-inline-start:26px}
+.mock[data-state="before"] .field:nth-of-type(2){margin-inline-start:-6px}
+.mock[data-state="before"] .field:nth-of-type(2) label{display:inline}
+
+/* measure */
+.meter{display:grid;gap:12px;margin-top:6px}
+.meter-row{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font-size:.84rem;color:var(--muted)}
+.bar{height:9px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent2),var(--accent));width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar.ghost i{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.bar{position:relative}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(0,0,0,.22) 10px 12px);pointer-events:none}
+.meter-row b{font-family:var(--disp);color:var(--text);font-size:.85rem;text-align:end}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+
+/* pdca */
+.pdca-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center}
+@media (max-width:900px){.pdca-wrap{grid-template-columns:1fr}}
+.pdca-ring{position:relative;width:min(100%,380px);margin-inline:auto;aspect-ratio:1}
+.pdca-ring svg{width:100%;height:100%}
+.pdca-ring .node{cursor:pointer}
+.pdca-ring .node circle{transition:fill .25s,stroke .25s}
+.pdca-ring .node text{pointer-events:none;font-family:var(--body);font-size:13px;font-weight:700;fill:#0B0B0E}
+.pdca-ring .node[aria-pressed="true"] circle{fill:#FFCE6B}
+.pdca-ring .node[aria-pressed="false"] circle{fill:var(--accent)}
+.pdca-ring .hub{font-family:var(--disp);font-size:15px;fill:var(--muted);letter-spacing:.1em}
+.pdca-panel{padding:22px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012));min-height:220px}
+.pdca-panel h3{font-family:var(--disp);margin:0 0 4px;font-size:1.2rem}
+.pdca-panel .en{font-family:var(--disp);color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.pdca-panel p{color:var(--muted);margin:0;font-size:.95rem;line-height:2}
+.pdca-panel ul{margin:10px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.92rem}
+.pdca-panel li{margin-bottom:4px}
+
+/* timeline */
+.timeline{position:relative;margin-top:26px;padding-inline-start:22px}
+.timeline::before{content:"";position:absolute;inset-block:6px;inset-inline-start:6px;width:2px;background:linear-gradient(180deg,var(--accent),rgba(255,122,47,.15))}
+.tl-item{position:relative;padding:0 0 18px 0}
+.tl-item::before{content:"";position:absolute;inset-inline-start:-22px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl-item b{display:block;font-family:var(--disp);font-size:.95rem}
+.tl-item span{font-size:.82rem;color:var(--muted)}
+
+/* ============ try-it demo (the actual product) ============ */
+.tryit{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:start}
+@media (max-width:900px){.tryit{grid-template-columns:1fr}}
+.app{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#0B0B0E}
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.app-head b{font-family:var(--disp);font-size:.95rem}
+.app-head span{font-size:.75rem;color:var(--muted)}
+.app-body{padding:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
+.field .hint{font-size:.78rem;color:var(--muted);margin-top:5px}
+input[type=text],select{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--text);font:inherit;font-size:.95rem;transition:border-color .2s,background .2s;
+}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--accent);background:rgba(255,176,32,.06)}
+input[type=text][aria-invalid="true"]{border-color:#FF6B6B;background:rgba(255,107,107,.07)}
+.err{color:#FF8F8F;font-size:.8rem;margin-top:6px;min-height:18px}
+.app .submit{width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),#FFCE6B);color:#100C03;transition:transform .15s,box-shadow .2s}
+.app .submit:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(255,176,32,.28)}
+.plan{margin-top:18px;border:1px solid rgba(255,176,32,.28);background:rgba(255,176,32,.06);border-radius:14px;padding:16px;display:none}
+.plan.on{display:block;animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.plan h4{margin:0 0 4px;font-family:var(--disp);font-size:1rem}
+.plan .hello{font-size:.86rem;color:var(--accent);margin:0 0 10px}
+.plan ol{margin:0;padding-inline-start:20px;font-size:.9rem;color:var(--muted);line-height:1.95}
+.plan ol b{color:var(--text)}
+.plan .reset{margin-top:12px;background:none;border:1px solid var(--line2);color:var(--muted);border-radius:10px;padding:7px 14px;font:inherit;font-size:.82rem;cursor:pointer}
+.plan .reset:hover{color:var(--text);border-color:var(--accent)}
+.checklist{display:grid;gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+.check svg{flex:0 0 auto;width:18px;height:18px;margin-top:4px;color:var(--ok)}
+
+/* team + sources */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+@media (max-width:900px){.team{grid-template-columns:repeat(2,1fr)}}
+.member{padding:16px;border:1px solid var(--line);border-radius:var(--r-sm);background:rgba(255,255,255,.025);text-align:center}
+.member b{display:block;font-size:.9rem;line-height:1.6}
+.member span{font-size:.76rem;color:var(--accent);font-family:var(--disp)}
+.sources{columns:2;column-gap:26px;font-size:.88rem;color:var(--muted)}
+@media (max-width:700px){.sources{columns:1}}
+.sources li{margin-bottom:8px;break-inside:avoid}
+.sources a{color:var(--accent);text-decoration:none;word-break:break-word}
+.sources a:hover{text-decoration:underline}
+
+/* footer */
+footer{margin-top:70px;padding:34px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.foot-grid{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center}
+footer b{color:var(--text);font-family:var(--disp)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+  .fx-orb{animation:none}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .site-nav,.button-row,.seg,.fx{display:none}
+  .panel,.card,.question-card{border-color:#ccc;box-shadow:none;background:#fff}
+  h1 .grad{color:#111;-webkit-text-fill-color:#111}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+
+<nav class="site-nav" aria-label="القائمة الرئيسية">
+  <div class="nav-inner">
+    <a class="brand" href="#top">بصمة</a>
+    <div class="nav-links">
+      <a href="#idea">الفكرة</a>
+      <a href="#questions">الأسئلة الخمسة</a>
+      <a href="#layers">الطبقات الثلاث</a>
+      <a href="#crap">مبادئ CRAP</a>
+      <a href="#measure">القياس</a>
+      <a href="#pdca">دورة PDCA</a>
+      <a href="#tryit">جرّب بنفسك</a>
+    </div>
+    <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
+  </div>
+</nav>
+
+<header class="hero container" id="top">
+  <div class="hero-grid hero-top">
+    <div class="hero-copy">
+      <span class="eyebrow">مشروع بحثي · البرمجة والذكاء الاصطناعي</span>
+      <h1>بصمة<span class="grad">.</span></h1>
+      <p class="hero-sub">تصميم تجربة المستخدم <span class="ltr">(UX/UI)</span> والتحسين التكراري للمواقع</p>
+      <p class="hero-lead">
+        مجموعة من خمسة طلاب، بنينا صفحة ويب حقيقية بـ <span class="ltr">HTML</span> و<span class="ltr">CSS</span> و<span class="ltr">JavaScript</span>،
+        وقسناها، وحسّنّاها ثلاث مرات بدورة <span class="ltr">PDCA</span>. الموقع ده هو التجربة نفسها: كل قسم فيه إجابة سؤال من أسئلة البحث،
+        وفي آخره صفحة شغالة تقدر تجربها وتحكم بنفسك.
+      </p>
+      <div class="meta">
+        <span class="chip">المدرسة: <b>بركة غطاس الثانوية المشتركة</b></span>
+        <span class="chip">المشرف: <b>محمد رمضان</b></span>
+        <span class="chip">البداية: <b>8 ديسمبر 2026</b></span>
+        <span class="chip">التسليم: <b>29 مارس 2027</b></span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 360" class="fp">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFB020" stop-opacity=".28"/>
+            <stop offset="70%" stop-color="#FF7A2F" stop-opacity=".07"/>
+            <stop offset="100%" stop-color="#FF7A2F" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFCE6B"/>
+            <stop offset="100%" stop-color="#FF7A2F"/>
+          </linearGradient>
+        </defs>
+        <circle cx="180" cy="180" r="172" fill="url(#glow)"/>
+        <g fill="none" stroke="url(#line)" stroke-linecap="round">
+          <ellipse cx="180" cy="180" rx="34" ry="46" stroke-width="3" opacity=".95"/>
+          <ellipse cx="180" cy="180" rx="56" ry="72" stroke-width="2.6" opacity=".8" stroke-dasharray="120 22 40 26"/>
+          <ellipse cx="180" cy="180" rx="78" ry="98" stroke-width="2.4" opacity=".65" stroke-dasharray="170 26 60 30"/>
+          <ellipse cx="180" cy="180" rx="100" ry="122" stroke-width="2.2" opacity=".5" stroke-dasharray="210 34 70 40"/>
+          <ellipse cx="180" cy="180" rx="122" ry="146" stroke-width="2" opacity=".35" stroke-dasharray="250 40 90 46"/>
+          <ellipse cx="180" cy="180" rx="144" ry="168" stroke-width="1.8" opacity=".22" stroke-dasharray="300 48 110 52"/>
+        </g>
+        <circle cx="180" cy="180" r="9" fill="#FFCE6B"/>
+        <circle cx="180" cy="180" r="20" fill="none" stroke="#FFB020" stroke-opacity=".5" stroke-width="1.5"/>
+      </svg>
+      <span class="art-badge"><b>1.3</b> النسخة الحالية بعد 3 لفات</span>
+    </div>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <div class="question-card">
+        <h2>السؤال البحثي الرئيسي</h2>
+        <p>إلى أي مدى يساعد تطبيق دورة التحسين المستمر <span class="ltr">(PDCA)</span> على تحسين رضا المستخدمين عن واجهة ويب بسيطة مبنية بـ <span class="ltr">HTML</span> و<span class="ltr">CSS</span> و<span class="ltr">JavaScript</span>؟</p>
+        <p class="src">مادة البرمجة والذكاء الاصطناعي · الصف الثاني الثانوي · العام الدراسي <span class="ltr">2026/2027</span></p>
+      </div>
+      <div class="button-row">
+        <a class="button button-primary" href="#tryit">جرّب الصفحة بنفسك</a>
+        <a class="button button-secondary" href="#pdca">شوف دورة <span class="ltr">PDCA</span></a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>5</b><span>أسئلة فرعية، سؤال لكل طالب</span></div>
+      <div class="stat"><b>3</b><span>دورات تحسين متتالية بـ PDCA</span></div>
+      <div class="stat"><b>30</b><span>طالبًا في عينة القياس + 3 مقابلات</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= الفكرة ================= -->
+<section class="section container" id="idea">
+  <div class="section-head reveal">
+    <span class="eyebrow">لماذا هذا السؤال؟</span>
+    <h2 class="title">مشكلة واقعية، ومنتج ملموس نقدر نقيسه</h2>
+    <p>اخترنا السؤال ده لخمسة أسباب كتبناها في ورقة التكليف، وكل سبب منها اتحول لقرار في الموقع اللي بتقرأه دلوقتي.</p>
+  </div>
+  <div class="grid-3">
+    <article class="card reveal">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h10M4 19h7" stroke-linecap="round"/></svg></div>
+      <h3>مرتبط بالمنهج</h3>
+      <p>الفصل 3 عن تقنيات الواجهة الأمامية، والفصل 4 عن تصميم <span class="ltr">UX/UI</span> ومبادئ <span class="ltr">CRAP</span>. البحث بيجمع الفصلين في منتج واحد.</p>
+    </article>
+    <article class="card reveal">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6 3 12l5 6M16 6l5 6-5 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>عندنا الخبرة العملية</h3>
+      <p>نعرف <span class="ltr">HTML</span> و<span class="ltr">CSS</span> و<span class="ltr">JavaScript</span>، فنقدر ننفّذ التجربة بأنفسنا بدل ما نكتب عنها نظريًا.</p>
+    </article>
+    <article class="card reveal">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3" stroke-linecap="round"/></svg></div>
+      <h3>منتج ملموس</h3>
+      <p>صفحة ويب نقدر نفتحها لأي حد، ونقيسها بأداة، ونحسّنها. مش بحث نظري ينتهي بورق.</p>
+    </article>
+    <article class="card reveal">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.34-5.66" stroke-linecap="round"/><path d="M20 4v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>طريقة واضحة للتحسين</h3>
+      <p><span class="ltr">PDCA</span> بتدينا أربع خطوات معروفة، وكل خطوة تنتهي بقياس يورينا هل التعديل نفع ولا لأ.</p>
+    </article>
+    <article class="card reveal">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/></svg></div>
+      <h3>رضا المستخدم هو الحكم</h3>
+      <p>نجاح أي موقع ما بيتحددش بذوق صاحبه، بل برأي الناس اللي بتستخدمه. ونقدر نجمع رأي زمايلنا في استبيان.</p>
+    </article>
+    <article class="card reveal">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-5 4 3 5-7 4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>قابل للقياس</h3>
+      <p>زمن التحميل ونتيجة <span class="ltr">Lighthouse</span> أرقام ثابتة نقدر نقارنها بين نسخ الصفحة، والاستبيان يفسّر الأرقام دي.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= الأسئلة الخمسة ================= -->
+<section class="section container" id="questions">
+  <div class="section-head reveal">
+    <span class="eyebrow">توزيع العمل</span>
+    <h2 class="title">الأسئلة الخمسة وإجاباتها</h2>
+    <p>كل سؤال فرعي مسؤول عنه طالب، وإجابته مكتوبة في الملف البحثي في صفحة مستقلة. اضغط على أي سؤال تقرأ الخلاصة.</p>
+  </div>
+
+  <div class="q-list reveal">
+    <details class="q-item" open>
+      <summary>
+        <span class="q-badge">1</span>
+        <span>صف وظيفة كل من <span class="ltr">HTML</span> (البنية) و<span class="ltr">CSS</span> (المظهر) و<span class="ltr">JavaScript</span> (السلوك) في بناء صفحة الويب.</span>
+        <span class="q-open" aria-hidden="true">+</span>
+      </summary>
+      <div class="q-body">
+        <p>الصفحة ثلاث طبقات متراكبة، ولكل طبقة لغة ووظيفة، وفصلها هو اللي يخلي التعديل ممكن من غير إعادة كتابة الصفحة.</p>
+        <ul>
+          <li><strong>HTML — البنية:</strong> لغة توصيف مش برمجة. بتوصف معنى المحتوى وترتيبه في شجرة عناصر، والوسوم الدلالية (<span class="ltr">header, nav, main, section</span>) بتخبر المتصفح وقارئ الشاشة ومحرك البحث بدور كل جزء. لو عطّلنا <span class="ltr">CSS</span> و<span class="ltr">JS</span> تفضل الصفحة مقروءة، وده الاختبار العملي لجودة البنية.</li>
+          <li><strong>CSS — المظهر:</strong> بتحدد شكل اللي وصفه <span class="ltr">HTML</span>: ألوان، خطوط، مسافات، تخطيط بـ <span class="ltr">Flexbox</span> و<span class="ltr">Grid</span>، واستجابة بـ <span class="ltr">media queries</span>. قاعدتها واحدة: محدِّد + تصريحات، وتعديل لون كل الأزرار يتم من سطر واحد.</li>
+          <li><strong>JavaScript — السلوك:</strong> بتخلي الصفحة تتفاعل: تستجيب للأحداث، تعدّل شجرة العناصر، تتحقق من المدخلات، تجيب بيانات بـ <span class="ltr">fetch</span>، وتحفظ حالة في <span class="ltr">localStorage</span>.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>مثال زر القائمة:</strong> <span class="ltr">HTML</span> يعرّف الزر والقائمة ودلالتها، <span class="ltr">CSS</span> يخفي القائمة ويعطي الزر شكله، و<span class="ltr">JS</span> يستمع لنقرة ويبدّل حالة الفتح ويحدّث <span class="ltr">aria-expanded</span>. لو غابت طبقة، اختل جزء من الوظيفة أو من إمكانية الوصول.</p>
+        <p style="margin-top:10px"><strong>الأثر على مشروعنا:</strong> الفصل بين الطبقات هو ما يجعل التحسين التكراري قابلًا للقياس: البنية في سهولة الوصول، و<span class="ltr">CSS</span> في التباين والاتساق، و<span class="ltr">JS</span> في سرعة الاستجابة. فتعدّل <span class="ltr">PDCA</span> طبقة واحدة في المرة وتقيس أثرها.</p>
+        <span class="q-owner">عبدالهادي محمود عبدالهادي</span>
+      </div>
+    </details>
+
+    <details class="q-item">
+      <summary>
+        <span class="q-badge">2</span>
+        <span>اشرح كيف يساعد كل من شخصية المستخدم <span class="ltr">(User Persona)</span> والمخطط الهيكلي <span class="ltr">(Wireframe)</span> في تخطيط واجهة تناسب الفئة المستهدفة.</span>
+        <span class="q-open" aria-hidden="true">+</span>
+      </summary>
+      <div class="q-body">
+        <p>الشخصية تجيب عن سؤال <strong>لمن نصمم</strong>، والمخطط يجيب عن سؤال <strong>كيف نرتب</strong>. والاتنين مع بعض يحوّلوا التصميم من ذوق شخصي إلى قرار له سبب.</p>
+        <ul>
+          <li><strong>شخصية المستخدم:</strong> ملف وصفي مبني على بيانات حقيقية، فيه الهدف والعوائق والجهاز ومستوى المهارة. بتخلي المستخدم المجهول شخص نقدر نحكم من منظوره، وبتدّي معيارًا لترتيب الأولويات، وبتوحّد فهم الفريق.</li>
+          <li><strong>المخطط الهيكلي:</strong> رسم منخفض التفاصيل بلا ألوان، بيحدد مكان كل عنصر وتسلسل المعلومة ومسار التنقل. قيمته إنه رخيص التعديل: نقل زر في المخطط دقيقة، وفي الكود ساعة.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>شخصية مشروعنا:</strong> طالب في الصف الثاني الثانوي بيفتح الصفحة من الموبايل، إنترنتة محدود، وعايز يوصل للمعلومة في أقل من دقيقة، ومش متعوّد على المصطلحات التقنية. فالقرارات بقت مباشرة: عربي أولًا، خط أكبر، مساحات لمس واسعة، صور قليلة، وتفسير قصير لأي مصطلح عند أول ظهور.</p>
+        <span class="q-owner">محمود نصر عبدالفتاح</span>
+      </div>
+    </details>
+
+    <details class="q-item">
+      <summary>
+        <span class="q-badge">3</span>
+        <span>قيّم أثر تطبيق مبادئ <span class="ltr">CRAP</span> (التباين، التكرار، المحاذاة، التقارب) في الشكل البصري وسهولة استخدام الصفحة.</span>
+        <span class="q-open" aria-hidden="true">+</span>
+      </summary>
+      <div class="q-body">
+        <p>مبادئ صاغتها روبن ويليامز، وهي أدوات لتنظيم انتباه القارئ وتقليل الجهد المبذول للفهم، مش قواعد للجمال.</p>
+        <ul>
+          <li><strong>التباين:</strong> اختلاف واضح في الحجم أو اللون أو الوزن يوجّه العين للأهم. تباين النص مع خلفيته شرط إمكانية وصول، و<span class="ltr">WCAG</span> بتوصي بنسبة <span class="ltr">4.5:1</span> على الأقل.</li>
+          <li><strong>التكرار:</strong> نفس الأزرار والبطاقات والخط في كل الصفحة، فيتعلم المستخدم النمط مرة ويتوقعه، وتقلّ الحاجة للتفكير.</li>
+          <li><strong>المحاذاة:</strong> كل عنصر مربوط بخط غير مرئي مع غيره، فتحس الصفحة إنها مرتبة ومحترفة من غير ما تعرف السبب.</li>
+          <li><strong>التقارب:</strong> العناصر المترابطة جنب بعض، وغير المترابطة بعيدة. العنوان فوق حقله، ورسالة الخطأ تحت الحقل مباشرة.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>مثال من الملف:</strong> كان العنوان والحقل والزر بثلاثة أحجام متقاربة وثلاث محاذاة مختلفة، فبدت الصفحة مسطحة. بعد التعديل صار العنوان أكبر بمرتين، والحقول على خط واحد، والمسافة بين العنوان وحقله 8 بكسل وبين كل حقل واللي بعده 24 بكسل، فبقى التسلسل مقروءًا في لمحة. <a href="#crap">شوف المقارنة تحت</a>.</p>
+        <span class="q-owner">محمد عبدالناصر السيد</span>
+      </div>
+    </details>
+
+    <details class="q-item">
+      <summary>
+        <span class="q-badge">4</span>
+        <span>حلّل كيف يمكن استخدام مقياس كمي واحد (مثل زمن التحميل) ومقياس نوعي واحد (مثل استبيان إلكتروني قصير) للحكم على نجاح الموقع.</span>
+        <span class="q-open" aria-hidden="true">+</span>
+      </summary>
+      <div class="q-body">
+        <p>الرقم لوحده يقول <strong>إن</strong> فيه مشكلة، والكلام لوحده يقول <strong>ليه</strong>. فبنجمع الاتنين.</p>
+        <ul>
+          <li><strong>الكمي:</strong> زمن التحميل ونتيجة <span class="ltr">Lighthouse</span> على إعداد ثابت (موبايل، شبكة بطيئة). أرقام قابلة للمقارنة بين نسخ الصفحة، ومنها نقيس هل التعديل نفع.</li>
+          <li><strong>النوعي:</strong> استبيان قصير مجهول الاسم على 30 طالبًا، و3 مقابلات قصيرة. بتفسّر سبب الرقم، وتكشف مشكلة في التسمية أو المحتوى مالأداة مش هتشوفها.</li>
+          <li><strong>الدمج:</strong> تحسّن الرقم مع ثبات الرضا معناها التعديل حلّ مشكلة تقنية مش مشكلة فهم؛ وثبات الرقم مع تحسّن الرضا معناها المستخدمين حسّوا بالفرق في التنظيم.</li>
+        </ul>
+        <span class="q-owner">عبدالحميد محمد عبدالحميد</span>
+      </div>
+    </details>
+
+    <details class="q-item">
+      <summary>
+        <span class="q-badge">5</span>
+        <span>ناقش إلى أي مدى تساعد مراحل <span class="ltr">PDCA</span> الأربع (خطّط، نفّذ، تحقّق، طوّر) في تحسين الصفحة بشكل تكراري ورفع رضا المستخدمين.</span>
+        <span class="q-open" aria-hidden="true">+</span>
+      </summary>
+      <div class="q-body">
+        <p>الدورة بتحوّل التحسين من رأي إلى خطوة مقاسة: كل لفة تبدأ بمشكلة محددة، وتنتهي برقم يقرر هل نكمل في نفس الاتجاه ولا نغيّر.</p>
+        <ul>
+          <li><strong>خطّط:</strong> نحدد المشكلة من الاستبيان أو القياس، ونفترض سببًا، ونحدد مقياس النجاح.</li>
+          <li><strong>نفّذ:</strong> تعديل واحد محدود على طبقة واحدة، عشان نعرف أثر أي تعديل.</li>
+          <li><strong>تحقّق:</strong> نعيد القياس بنفس الإعداد ونقارن بالنسخة السابقة.</li>
+          <li><strong>طوّر:</strong> نثبّت اللي نفع، ونشيل اللي منفعش، ونبدأ لفة جديدة على المشكلة اللي بعدها.</li>
+        </ul>
+        <p style="margin-top:10px">حدودها: الدورة محتاجة وقت ومستخدمين حقيقيين، وممكن تلفّ حوالين نفس المشكلة لو الافتراض غلط. لكن مع ثلاثة لفات وقياس ثابت، بقت عندنا حجة مش إحساس.</p>
+        <span class="q-owner">منار محمود إبراهيم</span>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= الطبقات الثلاث ================= -->
+<section class="section container" id="layers">
+  <div class="section-head reveal">
+    <span class="eyebrow">السؤال الأول · تجربة حية</span>
+    <h2 class="title">شيل طبقة وشوف الصفحة بتبقى إيه</h2>
+    <p>نفس الكود بالظبط. اضغط على الطبقات تحت: <span class="ltr">HTML</span> لوحده صفحة بيضاء بلا شكل، وبعد <span class="ltr">CSS</span> بقت منظمة، وبـ<span class="ltr">JavaScript</span> بقى الزر بيعمل حاجة.</p>
+  </div>
+
+  <div class="layers reveal">
+    <div>
+      <div class="seg" role="group" aria-label="اختر الطبقات المفعلة">
+        <button type="button" data-mode="html" aria-pressed="false">HTML بس</button>
+        <button type="button" data-mode="css" aria-pressed="false">HTML + CSS</button>
+        <button type="button" data-mode="all" aria-pressed="true">HTML + CSS + JS</button>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap" data-mode="all">
+        <div class="stage-bar"><i></i><i></i><i></i><span>basmah · demo.html</span></div>
+        <div class="stage">
+          <h3 class="demo-title">احجز مقعدك في جلسة المراجعة</h3>
+          <p class="demo-text">جلسة قصيرة نراجع فيها النسخة الأولى من الصفحة، ونسمع رأيك فيها.</p>
+          <button type="button" class="demo-btn" id="demoBtn">احجز مقعد</button>
+          <p class="demo-out" id="demoOut" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="note">
+        <b>اللي بيحصل:</b> <span class="ltr">HTML</span> عرّف العنوان والوصف والزر، <span class="ltr">CSS</span> أعطاهم الشكل والمسافات، و<span class="ltr">JavaScript</span> ربط الزر بحدث وكتابة رسالة. لما نشيل طبقة، الجزء المسؤول عنها بيختفي من غير ما نلمس الباقي.
+      </div>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns:1fr">
+      <article class="card">
+        <span class="num">01</span>
+        <h3><span class="ltr">HTML</span> — البنية</h3>
+        <p>لغة توصيف مش برمجة. بتوصف معنى المحتوى وترتيبه في شجرة عناصر، والوسوم الدلالية تخبر المتصفح وقارئ الشاشة ومحرك البحث بدور كل جزء.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3><span class="ltr">CSS</span> — المظهر</h3>
+        <p>محدِّد + تصريحات. ألوان وخطوط ومسافات، وتخطيط بـ <span class="ltr">Flexbox</span> و<span class="ltr">Grid</span>، واستجابة لأحجام الشاشات. تعديل لون كل الأزرار من سطر واحد.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3><span class="ltr">JavaScript</span> — السلوك</h3>
+        <p>أحداث، وتعديل شجرة العناصر، وتحقق من المدخلات، وجلب بيانات بـ <span class="ltr">fetch</span>، وحفظ حالة في <span class="ltr">localStorage</span>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CRAP ================= -->
+<section class="section container" id="crap">
+  <div class="section-head reveal">
+    <span class="eyebrow">السؤال الثالث</span>
+    <h2 class="title">أربعة مبادئ، وفرق تشوفه بعينك</h2>
+    <p>نفس الحقول بالظبط قبل تطبيق المبادئ وبعدها. بدّل الحالة وشوف الفرق في الترتيب والوضوح.</p>
+  </div>
+
+  <div class="grid-2 reveal">
+    <div>
+      <div class="seg" role="group" aria-label="حالة التصميم">
+        <button type="button" data-mock="before" aria-pressed="true">قبل</button>
+        <button type="button" data-mock="after" aria-pressed="false">بعد</button>
+      </div>
+      <div class="mock" id="mockCard" data-state="before">
+        <h4>سجّل رأيك في الصفحة</h4>
+        <p>استبيان قصير، مجهول الاسم، دقيقتين بس.</p>
+        <div class="field">
+          <label for="m1">الصف</label>
+          <input id="m1" type="text" value="الثاني الثانوي" readonly>
+        </div>
+        <div class="field">
+          <label for="m2">أول حاجة لفتت نظرك</label>
+          <input id="m2" type="text" value="العنوان" readonly>
+        </div>
+        <button type="button" class="send">إرسال</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns:1fr">
+      <article class="card">
+        <h3>التباين <span class="ltr" style="color:var(--muted);font-size:.8rem">Contrast</span></h3>
+        <p>اختلاف واضح في الحجم أو اللون أو الوزن يوجّه العين للأهم. تباين النص مع خلفيته شرط إمكانية وصول لا مسألة ذوق: <span class="ltr">WCAG</span> بتوصي بـ <span class="ltr">4.5:1</span> للنص العادي.</p>
+      </article>
+      <article class="card">
+        <h3>التكرار <span class="ltr" style="color:var(--muted);font-size:.8rem">Repetition</span></h3>
+        <p>نفس شكل الأزرار والبطاقات والخط في كل الصفحة. المستخدم يتعلم النمط مرة ويتوقعه، فالصفحة تبان وحدة واحدة مش قطع متفرقة.</p>
+      </article>
+      <article class="card">
+        <h3>المحاذاة <span class="ltr" style="color:var(--muted);font-size:.8rem">Alignment</span></h3>
+        <p>كل عنصر مربوط بخط غير مرئي مع غيره. إزاحة كل عنصر بضعة بكسلات بتدّي إحساس بالفوضى من غير ما المستخدم يعرف السبب.</p>
+      </article>
+      <article class="card">
+        <h3>التقارب <span class="ltr" style="color:var(--muted);font-size:.8rem">Proximity</span></h3>
+        <p>المترابط جنب بعضه: العنوان فوق حقله، ورسالة الخطأ تحت الحقل مباشرة. التقارب الغلط يخلي المستخدم يقرأ تنبيهًا في سياقه الغلط.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= القياس ================= -->
+<section class="section container" id="measure">
+  <div class="section-head reveal">
+    <span class="eyebrow">السؤال الرابع</span>
+    <h2 class="title">رقم + كلام = حكم نقدر نثق فيه</h2>
+    <p>القياس الكمي يقول إن فيه مشكلة، والقياس النوعي يقول ليه. الأرقام تحت شكل القراءة اللي هنعمله، مش نتائج نهائية: جمع البيانات في الفترة من 1 إلى 15 فبراير 2027.</p>
+  </div>
+
+  <div class="grid-2 reveal">
+    <div class="panel" style="padding:22px">
+      <h3 style="font-family:var(--disp);margin:0 0 4px;font-size:1.05rem">المقياس الكمي: <span class="ltr">Lighthouse</span></h3>
+      <p style="color:var(--muted);font-size:.88rem;margin:0 0 16px">إعداد ثابت كل مرة: موبايل، شبكة بطيئة. نفس الإعداد = أرقام قابلة للمقارنة بين النسخ.</p>
+      <div class="meter" id="meter">
+        <div class="meter-row"><span>الأداء</span><div class="bar" data-w="62"><i></i></div><b>62</b></div>
+        <div class="meter-row"><span>إمكانية الوصول</span><div class="bar" data-w="78"><i></i></div><b>78</b></div>
+        <div class="meter-row"><span>أفضل الممارسات</span><div class="bar" data-w="70"><i></i></div><b>70</b></div>
+        <div class="meter-row"><span>زمن التحميل</span><div class="bar" data-w="55"><i></i></div><b>4.1s</b></div>
+      </div>
+      <div class="legend"><span><i style="background:linear-gradient(90deg,#FF7A2F,#FFB020)"></i>قراءة توضيحية للنسخة الأولى</span></div>
+    </div>
+
+    <div class="panel" style="padding:22px">
+      <h3 style="font-family:var(--disp);margin:0 0 4px;font-size:1.05rem">المقياس النوعي: استبيان + مقابلات</h3>
+      <p style="color:var(--muted);font-size:.88rem;margin:0 0 16px">استبيان مجهول على 30 طالبًا، و3 مقابلات قصيرة تفسّر الأرقام.</p>
+      <div class="checklist">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b style="color:var(--text)">أسئلة محايدة</b> ومجهولة الاسم، عشان نقلل المجاملة في الردود.</span></div>
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b style="color:var(--text)">مقياس واحد واضح</b> للرضا (1 إلى 5) نقدر نقارنه بين النسخ.</span></div>
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b style="color:var(--text)">سؤال مفتوح</b>: إيه أصعب حاجة في الصفحة؟ ده مصدر أهم التعديلات.</span></div>
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b style="color:var(--text)">مقابلة قصيرة</b> مع 3 مستخدمين بعد كل نسخة، عشان نعرف ليه.</span></div>
+      </div>
+      <div class="note" style="margin-top:16px"><b>الحدود:</b> العينة 30 طالبًا في مدرسة واحدة، فالنتائج تخص السياق ده ومش تتعمم على كل المستخدمين.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PDCA ================= -->
+<section class="section container" id="pdca">
+  <div class="section-head reveal">
+    <span class="eyebrow">السؤال الخامس</span>
+    <h2 class="title">أربع خطوات، وثلاث لفات، ورقم في كل مرة</h2>
+    <p>اضغط على أي مرحلة في الدايرة تشوف بتعمل إيه في مشروعنا.</p>
+  </div>
+
+  <div class="pdca-wrap reveal">
+    <div class="pdca-ring">
+      <svg viewBox="0 0 380 380" role="img" aria-label="دورة PDCA: خطط، نفذ، تحقق، طور">
+        <circle cx="190" cy="190" r="140" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
+        <path d="M190 50 A140 140 0 0 1 330 190" fill="none" stroke="rgba(255,176,32,.45)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M330 190 A140 140 0 0 1 190 330" fill="none" stroke="rgba(255,176,32,.35)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M190 330 A140 140 0 0 1 50 190" fill="none" stroke="rgba(255,176,32,.25)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M50 190 A140 140 0 0 1 190 50" fill="none" stroke="rgba(255,176,32,.18)" stroke-width="3" stroke-linecap="round"/>
+        <text class="hub" x="190" y="182" text-anchor="middle">PDCA</text>
+        <text x="190" y="208" text-anchor="middle" fill="#9BA1A8" font-size="12" font-family="Noto Sans Arabic, sans-serif">لفة واحدة كل أسبوعين</text>
+        <g class="node" data-step="plan" role="button" tabindex="0" aria-pressed="true">
+          <circle cx="190" cy="50" r="44"/>
+          <text x="190" y="55" text-anchor="middle">خطّط</text>
+        </g>
+        <g class="node" data-step="do" role="button" tabindex="0" aria-pressed="false">
+          <circle cx="330" cy="190" r="44"/>
+          <text x="330" y="195" text-anchor="middle">نفّذ</text>
+        </g>
+        <g class="node" data-step="check" role="button" tabindex="0" aria-pressed="false">
+          <circle cx="190" cy="330" r="44"/>
+          <text x="190" y="335" text-anchor="middle">تحقّق</text>
+        </g>
+        <g class="node" data-step="act" role="button" tabindex="0" aria-pressed="false">
+          <circle cx="50" cy="190" r="44"/>
+          <text x="50" y="195" text-anchor="middle">طوّر</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="pdca-panel" id="pdcaPanel" aria-live="polite">
+      <div class="en">Plan</div>
+      <h3>خطّط</h3>
+      <p>نحدد المشكلة من الاستبيان أو القياس، نفترض سببها، ونكتب مقياس النجاح قبل ما نلمس الكود.</p>
+      <ul>
+        <li>المشكلة: المستخدم مش لاقي زر التسجيل بسرعة.</li>
+        <li>الافتراض: الزر مدفون تحت نص كتير.</li>
+        <li>المقياس: متوسط زمن العثور على الزر، ودرجة وضوح الصفحة في الاستبيان.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel reveal" style="padding:24px;margin-top:22px">
+    <div class="grid-2">
+    <div>
+    <h3 style="font-family:var(--disp);margin:0 0 6px;font-size:1.05rem">الخريطة الزمنية</h3>
+    <div class="timeline">
+      <div class="tl-item"><b>8 – 20 ديسمبر 2026</b><span>التهيئة: العنوان والسؤال والمقياس والمنهجية.</span></div>
+      <div class="tl-item"><b>21 ديسمبر 2026 – 21 يناير 2027</b><span>جمع المادة العلمية وتوثيق المصادر وإعداد المسودة.</span></div>
+      <div class="tl-item"><b>22 يناير – 15 فبراير 2027</b><span>المراجعة والتطبيق الميداني: جمع البيانات وتجريب النسخ الثلاث.</span></div>
+      <div class="tl-item"><b>16 فبراير – 8 مارس 2027</b><span>تنظيم البيانات وتحليلها ومناقشة النتائج.</span></div>
+      <div class="tl-item"><b>9 – 20 مارس 2027</b><span>التقرير النهائي ومراجعته وتوثيق مصادره.</span></div>
+      <div class="tl-item"><b>21 – 29 مارس 2027</b><span>الشرائح وتوزيع الأدوار والتدرّب على العرض.</span></div>
+    </div>
+    </div>
+    <div>
+      <div class="card" style="background:rgba(255,176,32,.06);border-color:rgba(255,176,32,.28)">
+        <h3>فين إحنا دلوقتي؟</h3>
+        <p>خلصنا التهيئة: العنوان والسؤال والمقياس والمنهجية. الخطوة الجاية جمع المادة العلمية وإعداد المسودة، وجلسة المراجعة الأولى مع المشرف يوم 28 يناير 2027.</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>الأدوات</h3>
+        <p>استبيان على <span class="ltr">Google Forms</span>، قياس آلي بـ <span class="ltr">Lighthouse</span>، بناء الصفحة في <span class="ltr">VS Code</span>، مخطط هيكلي على <span class="ltr">Figma</span>، ونشر على <span class="ltr">GitHub Pages</span> عشان كل العينة تفتح نفس النسخة.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= جرّب بنفسك ================= -->
+<section class="section container" id="tryit">
+  <div class="section-head reveal">
+    <span class="eyebrow">المنتج نفسه</span>
+    <h2 class="title">جرّب الصفحة بنفسك</h2>
+    <p>ده الجزء اللي بنقيس عليه: صفحة صغيرة شغالة فعلًا بـ <span class="ltr">HTML</span> و<span class="ltr">CSS</span> و<span class="ltr">JavaScript</span>. اكتب اسمك واختار مادتك، وهتطلعلك خطة قصيرة. البيانات بتتسجل على جهازك بس (<span class="ltr">localStorage</span>) ومش بتتبعت لأي مكان.</p>
+  </div>
+
+  <div class="tryit reveal">
+    <div class="app">
+      <div class="app-head"><b>خطتي</b><span>نسخة <span class="ltr">1.3</span> بعد ثلاث لفات</span></div>
+      <div class="app-body">
+        <form id="planForm" novalidate>
+          <div class="field">
+            <label for="name">اسمك</label>
+            <input id="name" type="text" placeholder="اكتب اسمك الأول" autocomplete="off" aria-describedby="nameErr">
+            <div class="err" id="nameErr" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="subject">المادة</label>
+            <select id="subject">
+              <option value="prog">البرمجة والذكاء الاصطناعي</option>
+              <option value="hist">التاريخ</option>
+              <option value="ar">العربي</option>
+              <option value="en">الإنجليزي</option>
+            </select>
+          </div>
+          <button class="submit" type="submit">اعمل خطتي</button>
+        </form>
+
+        <div class="plan" id="plan" aria-live="polite">
+          <h4 id="planTitle">خطتك جاهزة</h4>
+          <p class="hello" id="planHello"></p>
+          <ol id="planSteps"></ol>
+          <button class="reset" type="button" id="planReset">امسح وحاول تاني</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns:1fr">
+      <article class="card">
+        <h3>إيه اللي بيحصل في الكود</h3>
+        <p><span class="ltr">HTML</span> بنى الحقول والزر، <span class="ltr">CSS</span> نظّم المسافات وحالة الخطأ، و<span class="ltr">JS</span> تحقق من الاسم، وبنى الخطوات، وحفظها في المتصفح، ورجّعها لما تفتح الصفحة تاني.</p>
+      </article>
+      <article class="card">
+        <h3>ليه ده مهم للسؤال البحثي</h3>
+        <p>لأنه بيخلّي القياس ممكن: نفس الصفحة، نفس المهمة، وكل تعديل بنعمله في لفة <span class="ltr">PDCA</span> نقدر نقيسه على تجربة حقيقية مش على صورة.</p>
+      </article>
+      <article class="card">
+        <h3>قواعد واضحة قبل التصميم</h3>
+        <p>عربي أولًا، خط أكبر، مساحات لمس واسعة، رسالة خطأ تحت الحقل مباشرة، وزر واحد رئيسي في كل شاشة. دي قرارات شخصية المستخدم مترجمة لشاشة.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= الفريق والمصادر ================= -->
+<section class="section container" id="team">
+  <div class="section-head reveal">
+    <span class="eyebrow">الفريق والمصادر</span>
+    <h2 class="title">مين عمل إيه</h2>
+    <p>خمسة طلاب، سؤال فرعي لكل واحد، ومشرف على المشروع.</p>
+  </div>
+  <div class="team reveal">
+    <div class="member"><b>عبدالهادي محمود عبدالهادي</b><span>س1 · الطبقات الثلاث</span></div>
+    <div class="member"><b>محمود نصر عبدالفتاح</b><span>س2 · الشخصية والمخطط</span></div>
+    <div class="member"><b>محمد عبدالناصر السيد</b><span>س3 · مبادئ CRAP</span></div>
+    <div class="member"><b>عبدالحميد محمد عبدالحميد</b><span>س4 · القياس الكمي والنوعي</span></div>
+    <div class="member"><b>منار محمود إبراهيم</b><span>س5 · دورة PDCA</span></div>
+  </div>
+
+  <div class="panel reveal" style="padding:24px;margin-top:22px">
+    <h3 style="font-family:var(--disp);margin:0 0 14px;font-size:1.05rem">المصادر</h3>
+    <ul class="sources">
+      <li><span class="ltr">MDN Web Docs</span> — <span class="ltr">HTML</span>, <span class="ltr">CSS</span>, <span class="ltr">JavaScript</span>. <a href="https://developer.mozilla.org" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+      <li><span class="ltr">WHATWG</span>, <span class="ltr">HTML Living Standard</span>. <a href="https://html.spec.whatwg.org" target="_blank" rel="noopener">html.spec.whatwg.org</a></li>
+      <li><span class="ltr">Nielsen Norman Group</span> — <span class="ltr">Personas: Study Guide</span>. <a href="https://www.nngroup.com/articles/personas-study-guide/" target="_blank" rel="noopener">nngroup.com</a></li>
+      <li><span class="ltr">Nielsen Norman Group</span> — <span class="ltr">How to Draw a Wireframe</span>. <a href="https://www.nngroup.com/articles/draw-wireframe-even-if-you-cant-draw/" target="_blank" rel="noopener">nngroup.com</a></li>
+      <li><span class="ltr">Robin Williams</span>, <span class="ltr">The Non-Designer's Design Book</span>, 4th ed., Peachpit, 2014.</li>
+      <li><span class="ltr">W3C</span> — <span class="ltr">Understanding SC 1.4.3: Contrast (Minimum), WCAG 2.1</span>. <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">w3.org/WAI</a></li>
+      <li><span class="ltr">web.dev</span> — <span class="ltr">Lighthouse</span> performance audits. <a href="https://web.dev/lighthouse-performance/" target="_blank" rel="noopener">web.dev</a></li>
+      <li><span class="ltr">ASQ</span> — <span class="ltr">Plan-Do-Check-Act (PDCA) Cycle</span>. <a href="https://asq.org/quality-resources/pdca-cycle" target="_blank" rel="noopener">asq.org</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container foot-grid">
+    <div><b>بصمة</b> — مشروع بحثي، مادة البرمجة والذكاء الاصطناعي · الصف الثاني الثانوي <span class="ltr">2026/2027</span></div>
+    <div>بركة غطاس الثانوية المشتركة · المشرف: محمد رمضان</div>
+    <div><a href="#top">أعلى الصفحة ↑</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- nav progress ---------- */
+  var progress = document.getElementById('navProgress');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    if (progress) progress.style.width = p + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- layers demo ---------- */
+  var wrap = document.getElementById('stageWrap');
+  var segBtns = document.querySelectorAll('.seg [data-mode]');
+  var demoBtn = document.getElementById('demoBtn');
+  var demoOut = document.getElementById('demoOut');
+  var jsOn = true;
+
+  function setMode(mode){
+    wrap.setAttribute('data-mode', mode);
+    segBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
+    });
+    jsOn = (mode === 'all');
+    demoOut.textContent = '';
+    demoBtn.disabled = !jsOn;
+    demoBtn.setAttribute('aria-disabled', String(!jsOn));
+  }
+  segBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+  });
+  demoBtn.addEventListener('click', function(){
+    if (!jsOn) return;
+    demoOut.textContent = 'اتحجز مقعدك ✓ هنبعتلك التذكير قبل الجلسة.';
+  });
+  setMode('all');
+
+  /* ---------- CRAP before/after ---------- */
+  var mock = document.getElementById('mockCard');
+  var mockBtns = document.querySelectorAll('.seg [data-mock]');
+  mockBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var state = b.getAttribute('data-mock');
+      mock.setAttribute('data-state', state);
+      mockBtns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+
+  /* ---------- meters ---------- */
+  var meter = document.getElementById('meter');
+  function fillMeters(){
+    meter.querySelectorAll('.bar').forEach(function(bar){
+      bar.querySelector('i').style.width = (bar.getAttribute('data-w') || 0) + '%';
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var mo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { fillMeters(); mo.disconnect(); } });
+    }, {threshold:0.3});
+    mo.observe(meter);
+  } else { fillMeters(); }
+
+  /* ---------- PDCA ---------- */
+  var STEPS = {
+    plan: {
+      en:'Plan', ar:'خطّط',
+      text:'نحدد المشكلة من الاستبيان أو القياس، نفترض سببها، ونكتب مقياس النجاح قبل ما نلمس الكود.',
+      items:['المشكلة: المستخدم مش لاقي زر التسجيل بسرعة.','الافتراض: الزر مدفون تحت نص كتير.','المقياس: متوسط زمن العثور على الزر، ودرجة وضوح الصفحة في الاستبيان.']
+    },
+    do: {
+      en:'Do', ar:'نفّذ',
+      text:'تعديل واحد محدود على طبقة واحدة، عشان نعرف أثر أي تعديل بدقة.',
+      items:['نقل الزر لأعلى الصفحة وبعرض كامل.','تكبير الخط وحده من 15 إلى 17 بكسل.','تقليل عدد العناصر فوق الزر.']
+    },
+    check: {
+      en:'Check', ar:'تحقّق',
+      text:'نعيد القياس بنفس الإعداد ونقارن بالنسخة السابقة، ونسمع رأي نفس العينة.',
+      items:['Lighthouse على موبايل وشبكة بطيئة.','نفس أسئلة الاستبيان على نفس العينة.','ثلاث مقابلات قصيرة: إيه اللي اتغيّر في تجربتك؟']
+    },
+    act: {
+      en:'Act', ar:'طوّر',
+      text:'نثبّت اللي نفع، نشيل اللي منفعش، ونبدأ لفة جديدة على المشكلة اللي بعدها.',
+      items:['تثبيت التعديل الناجح في النسخة التالية.','تسجيل التعديل اللي منفعش وسببه.','اختيار مشكلة جديدة للفة القادمة.']
+    }
+  };
+  var pdcaPanel = document.getElementById('pdcaPanel');
+  var nodes = document.querySelectorAll('.pdca-ring .node');
+  function showStep(key){
+    var s = STEPS[key];
+    if (!s) return;
+    var list = s.items.map(function(i){ return '<li>' + i + '</li>'; }).join('');
+    pdcaPanel.innerHTML = '<div class="en">' + s.en + '</div><h3>' + s.ar + '</h3><p>' + s.text + '</p><ul>' + list + '</ul>';
+    nodes.forEach(function(n){ n.setAttribute('aria-pressed', String(n.getAttribute('data-step') === key)); });
+  }
+  nodes.forEach(function(n){
+    var key = n.getAttribute('data-step');
+    n.addEventListener('click', function(){ showStep(key); });
+    n.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showStep(key); }
+    });
+  });
+
+  /* ---------- try-it app ---------- */
+  var form = document.getElementById('planForm');
+  var nameInput = document.getElementById('name');
+  var nameErr = document.getElementById('nameErr');
+  var subjectSel = document.getElementById('subject');
+  var planBox = document.getElementById('plan');
+  var planHello = document.getElementById('planHello');
+  var planSteps = document.getElementById('planSteps');
+  var resetBtn = document.getElementById('planReset');
+  var KEY = 'basmah.plan.v1';
+
+  var SUBJECTS = {
+    prog:{label:'البرمجة والذكاء الاصطناعي', steps:['اقرأ الفصل مرة بسرعة، وبعدين ارجع للتفاصيل.','اكتب كود الدرس بإيدك من غير ما تنقل.','اعمل اختبار قصير على الدرس قبل ما تنام.']},
+    hist:{label:'التاريخ', steps:['قسّم الدرس لخط زمني على ورقة.','اربط كل حدث بسببه ونتيجته.','اسأل نفسك 5 أسئلة من الدرس من غير ما تفتح الكتاب.']},
+    ar:{label:'العربي', steps:['اقرأ النص بصوت عالي مرة.','حدد الأفكار الرئيسية في نقاط.','حلّل سؤالًا واحدًا كاملًا زي نموذج الإجابة.']},
+    en:{label:'الإنجليزي', steps:['اقرأ الدرس بصوت عالي 10 دقائق.','سجّل 10 كلمات جديدة في جمل.','اكتب فقرة قصيرة تستخدم فيها الكلمات.']}
+  };
+
+  function render(name, subj){
+    var data = SUBJECTS[subj] || SUBJECTS.prog;
+    planHello.textContent = 'أهلًا ' + name + ' · ' + data.label;
+    planSteps.innerHTML = data.steps.map(function(s, i){
+      return '<li><b>خطوة ' + (i + 1) + ':</b> ' + s + '</li>';
+    }).join('');
+    planBox.classList.add('on');
+  }
+
+  function clearError(){
+    nameInput.removeAttribute('aria-invalid');
+    nameErr.textContent = '';
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = nameInput.value.trim();
+    if (name.length < 2) {
+      nameInput.setAttribute('aria-invalid', 'true');
+      nameErr.textContent = 'اكتب اسمك (حرفين على الأقل).';
+      nameInput.focus();
+      return;
+    }
+    clearError();
+    var subj = subjectSel.value;
+    render(name, subj);
+    try {
+      localStorage.setItem(KEY, JSON.stringify({name:name, subject:subj, at:Date.now()}));
+    } catch (e) { /* التخزين مش متاح في بعض المتصفحات */ }
+  });
+
+  nameInput.addEventListener('input', function(){
+    if (nameInput.getAttribute('aria-invalid') === 'true') clearError();
+  });
+
+  resetBtn.addEventListener('click', function(){
+    planBox.classList.remove('on');
+    nameInput.value = '';
+    subjectSel.value = 'prog';
+    clearError();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    nameInput.focus();
+  });
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.name) {
+      nameInput.value = saved.name;
+      subjectSel.value = saved.subject || 'prog';
+      render(saved.name, saved.subject || 'prog');
+    }
+  } catch (e) { /* تجاهل البيانات التالفة */ }
+})();
+</script>
+</body>
+</html>
